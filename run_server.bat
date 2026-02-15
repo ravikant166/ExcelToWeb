@@ -2,10 +2,15 @@
 TITLE Excel Add-in Python Server
 COLOR 0A
 
-:: Check if Python is installed
-python --version >nul 2>&1
-if %errorlevel% neq 0 (
-    echo [ERROR] Python is not installed or not in your PATH.
+:: Check if certificates exist
+if not exist cert.pem (
+    echo [!] SSL certs missing. Running Python generator...
+    python generate_certs.py
+)
+
+if not exist cert.pem (
+    echo [ERROR] Failed to generate certificates. 
+    echo Did you run 'pip install cryptography'?
     pause
     exit
 )
@@ -14,19 +19,10 @@ echo ============================================
 echo   LAUNCHING EXCEL TO WEB PYTHON SERVER
 echo ============================================
 echo.
-echo [1/2] Checking for SSL certificates...
-if not exist cert.pem (
-    echo [!] SSL certs missing. Generating them now...
-    openssl req -newkey rsa:2048 -nodes -keyout key.pem -x509 -days 365 -out cert.pem -subj "/C=US/ST=State/L=City/O=Dev/CN=localhost"
-)
-
-echo [2/2] Starting server at https://localhost:3000...
+echo [1/1] Starting server at https://localhost:3000...
 echo.
-echo [HINT] Keep this window open while using Excel!
-echo [HINT] Press Ctrl+C to stop the server.
+echo [HINT] Open https://localhost:3000 in your browser and 'Accept Risk'.
 echo.
 
-:: Run the server
 python server.py
-
 pause
