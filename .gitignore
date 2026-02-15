@@ -1,0 +1,14 @@
+# Security keys
+*.pem
+
+# Python leftovers
+__pycache__/
+*.py[cod]
+
+# NPM leftovers (just in case)
+node_modules/
+package-lock.json
+
+# OS specific
+.DS_Store
+Thumbs.db

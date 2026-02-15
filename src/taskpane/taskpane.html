@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to Web Converter</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+    <div class="theme-switch-wrapper">
+        <span style="font-size: 12px; margin-right: 8px;">Dark Mode</span>
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider"></div>
+        </label>
+    </div>
+
+    <div class="card">
+        <h3>1. Scan Workbook</h3>
+        <button id="find-tables">Find All Tables</button>
+        <div class="search-container" id="search-bar-wrap">
+            <input type="text" id="table-search" placeholder="Filter table list...">
+        </div>
+        <div id="select-all-container">
+            <input type="checkbox" id="select-all-checkbox"> 
+            <label for="select-all-checkbox">Select All Tables</label>
+        </div>
+        <div id="table-list"></div>
+    </div>
+
+    <div class="card">
+        <h3>2. Export</h3>
+        <button id="convert-to-web">Build Website</button>
+        <p style="font-size: 11px; color: var(--text-secondary); text-align: center;">Format: DD-MM-YYYY</p>
+    </div>
+    <script src="taskpane.js"></script>
+</body>
+</html>
